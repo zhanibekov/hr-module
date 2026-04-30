@@ -1,0 +1,49 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    function isSignedIn() { return request.auth != null; }
+    
+    function isValidId(id) { return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$'); }
+    
+    function isValidAttendanceRecord(data) {
+      return data.empId is number &&
+             data.empName is string && data.empName.size() <= 128 &&
+             data.date is string && data.date.size() <= 10;
+    }
+    
+    function isValidEmployee(data) {
+        return data.name is string && data.name.size() <= 128 &&
+               data.role is string && data.role.size() <= 64 &&
+               data.email is string && data.email.size() <= 128 &&
+               data.department is string &&
+               data.city is string &&
+               data.phone is string &&
+               data.kpi is number &&
+               data.status is string &&
+               data.joinDate is string &&
+               data.salaryType is string &&
+               data.access is map;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    match /attendance/{recordId} {
+      allow read, write: if true;
+    }
+    
+    match /employees/{employeeId} {
+        allow read, write: if true;
+    }
+
+    match /announcements/{announcementId} {
+        allow read, write: if true;
+    }
+
+    match /leaveRequests/{requestId} {
+        allow read, write: if true;
+    }
+  }
+}

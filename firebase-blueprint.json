@@ -1,0 +1,87 @@
+{
+  "entities": {
+    "AttendanceRecord": {
+      "title": "Attendance Record",
+      "description": "Daily employee attendance record",
+      "type": "object",
+      "properties": {
+        "empId": { "type": "number" },
+        "empName": { "type": "string" },
+        "role": { "type": "string" },
+        "shift": { "type": "string" },
+        "checkIn": { "type": "string" },
+        "checkOut": { "type": "string" },
+        "status": { "type": "string" },
+        "penalty": { "type": "number" },
+        "note": { "type": "string" },
+        "date": { "type": "string" }
+      },
+      "required": ["empId", "empName", "date", "status"]
+    },
+    "Employee": {
+      "title": "Employee",
+      "description": "Employee information",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "role": { "type": "string" },
+        "department": { "type": "string" },
+        "city": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "kpi": { "type": "number" },
+        "status": { "type": "string" },
+        "salaryType": { "type": "string" },
+        "joinDate": { "type": "string" }
+      },
+      "required": ["name", "role", "department", "email"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Internal communications announcements",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "date": { "type": "string" },
+        "author": { "type": "string" },
+        "type": { "type": "string" },
+        "color": { "type": "string" }
+      },
+      "required": ["title", "content", "date", "type"]
+    },
+    "LeaveRequest": {
+      "title": "Leave Request",
+      "description": "Employee leave and vacation requests",
+      "type": "object",
+      "properties": {
+        "empName": { "type": "string" },
+        "role": { "type": "string" },
+        "type": { "type": "string" },
+        "days": { "type": "number" },
+        "startDate": { "type": "string" },
+        "endDate": { "type": "string" },
+        "status": { "type": "string" }
+      },
+      "required": ["empName", "type", "startDate", "endDate", "status"]
+    }
+  },
+  "firestore": {
+    "/attendance/{recordId}": {
+      "schema": "AttendanceRecord",
+      "description": "Collection of daily attendance records"
+    },
+    "/employees/{employeeId}": {
+      "schema": "Employee",
+      "description": "Collection of employees"
+    },
+    "/announcements/{announcementId}": {
+      "schema": "Announcement",
+      "description": "Collection of internal announcements"
+    },
+    "/leaveRequests/{requestId}": {
+      "schema": "LeaveRequest",
+      "description": "Collection of leave requests"
+    }
+  }
+}
